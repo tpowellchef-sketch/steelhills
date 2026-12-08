@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steel Hills Physique | Strength &amp; Conditioning in Sheffield</title>
+  <meta name="description" content="Steel Hills Physique in Sheffield: personal training, physique conditioning, and real client transformations built on discipline and consistency.">
+  <style>
+    :root {
+      --bg-black: #000000;
+      --charcoal: #242424;
+      --gunmetal: #55585C;
+      --steel: #92969A;
+      --silver: #C7C9CB;
+      --white: #F2F2F2;
+      --border: rgba(199, 201, 203, 0.16);
+      --max: 1180px;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background-color: #000000;
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: #000000;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 106px;
+      gap: 1.5rem;
+      background-color: #000000;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      background-color: #000000;
+      padding: 0;
+    }
+
+    .brand img {
+      height: 86px;
+      width: auto;
+      max-width: 300px;
+      object-fit: contain;
+      background-color: #000000;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 1.85rem;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--silver);
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--white);
+      background: var(--charcoal);
+    }
+
+    .nav-cta {
+      background: var(--white);
+      color: #000000 !important;
+      font-weight: 700 !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--silver) !important;
+      color: #000000 !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background-color: #000000;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--white);
+      font-size: 1.4rem;
+      padding: 0.35rem 0.65rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5.5rem 0;
+      background-color: #000000;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.8vw, 3.85rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      font-size: 1.06rem;
+      color: var(--silver);
+      max-width: 54ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-media {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: #000000;
+    }
+
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 1.7rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      letter-spacing: 0.03em;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: #000000;
+    }
+
+    .btn-primary:hover {
+      background: var(--silver);
+    }
+
+    .btn-secondary {
+      background: var(--charcoal);
+      color: var(--white);
+      border: 1px solid var(--gunmetal);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--silver);
+      background: #2e2f31;
+    }
+
+    /* Sections */
+    main,
+    section {
+      background-color: #000000;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-bordered {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-head p {
+      color: var(--steel);
+      max-width: 54ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .card {
+      background-color: #000000;
+      border: 1px solid var(--gunmetal);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--silver);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--silver);
+      font-size: 0.95rem;
+    }
+
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .card-link:hover {
+      color: var(--steel);
+    }
+
+    /* CTA Banner */
+    .cta-box {
+      background-color: #000000;
+      border: 1px solid var(--gunmetal);
+      border-radius: var(--radius);
+      padding: 3rem 2.25rem;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-box p {
+      color: var(--silver);
+      max-width: 48ch;
+      margin: 0 auto 1.75rem;
+    }
+
+    .cta-box .actions {
+      justify-content: center;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #000000;
+      color: var(--steel);
+      padding: 3rem 0 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      background-color: #000000;
+    }
+
+    .footer-logo {
+      display: inline-flex;
+      background-color: #000000;
+    }
+
+    .footer-logo img {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+      background-color: #000000;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 106px;
+        left: 0;
+        width: 100%;
+        background-color: #000000;
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 5%;
+        gap: 1rem;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Steel Hills Physique Home">
+        <img src="images/Logo.png" alt="Steel Hills Physique">
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation" onclick="document.getElementById('nav-menu').classList.toggle('open')">☰</button>
+      <nav>
+        <ul id="nav-menu">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="personal-training.html">Personal Training</a></li>
+          <li><a href="transformations.html">Transformations</a></li>
+          <li><a href="book-now.html" class="nav-cta">Book Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Sheffield Physique &amp; Strength Coaching</span>
+          <h1>Forged Through Consistency. Built to Last.</h1>
+          <p>Focused one-to-one coaching, structured strength programming, and practical accountability designed to help you build lean muscle, drop body fat, and train with intent.</p>
+          <div class="actions">
+            <a href="book-now.html" class="btn btn-primary">Book Now</a>
+            <a href="personal-training.html" class="btn btn-secondary">Personal Training</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/indexhero.webp" alt="Steel Hills Physique strength and conditioning session">
+        </div>
+      </div>
+    </section>
+
+    <section class="section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What We Offer</span>
+          <h2>Structured Coaching Without the Fluff</h2>
+          <p>Every block is tailored around your schedule, training history, and physique goals.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <h3>Personal Training</h3>
+              <p>Hands-on coaching, progressive programming, and technique refinement so every session moves your physique forward.</p>
+            </div>
+            <a href="personal-training.html" class="card-link">Explore Personal Training &rarr;</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Transformations</h3>
+              <p>Real client progress built on steady execution, smart nutrition habits, and measurable strength gains.</p>
+            </div>
+            <a href="transformations.html" class="card-link">View Transformations &rarr;</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>About Us</h3>
+              <p>Learn the standards, coaching philosophy, and Sheffield roots behind Steel Hills Physique.</p>
+            </div>
+            <a href="about-us.html" class="card-link">About Steel Hills Physique &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <span class="eyebrow">Start Your Block</span>
+          <h2>Ready to Put the Work In?</h2>
+          <p>Lock in your consultation or training session and get a clear plan in place.</p>
+          <div class="actions">
+            <a href="book-now.html" class="btn btn-primary">Book Now</a>
+            <a href="transformations.html" class="btn btn-secondary">See Transformations</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="footer-logo" aria-label="Steel Hills Physique">
+          <img src="images/Logo.png" alt="Steel Hills Physique">
+        </a>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="personal-training.html">Personal Training</a></li>
+          <li><a href="transformations.html">Transformations</a></li>
+          <li><a href="book-now.html">Book Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Steel Hills Physique. All rights reserved.</span>
+        <span>Sheffield, South Yorkshire</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

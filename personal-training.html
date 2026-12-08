@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Training | Steel Hills Physique Sheffield</title>
+  <meta name="description" content="One-to-one personal training, powerlifting coaching, free lifting blocks, and boot camps in Sheffield with Romello Morris at Steel Hills Physique.">
+  <style>
+    :root {
+      --bg-black: #000000;
+      --charcoal: #242424;
+      --gunmetal: #55585C;
+      --steel: #92969A;
+      --silver: #C7C9CB;
+      --white: #F2F2F2;
+      --border: rgba(199, 201, 203, 0.16);
+      --max: 1180px;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background-color: #000000;
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: #000000;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 106px;
+      gap: 1.5rem;
+      background-color: #000000;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      background-color: #000000;
+      padding: 0;
+    }
+
+    .brand img {
+      height: 86px;
+      width: auto;
+      max-width: 300px;
+      object-fit: contain;
+      background-color: #000000;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 1.85rem;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--silver);
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--white);
+      background: var(--charcoal);
+    }
+
+    .nav-cta {
+      background: var(--white);
+      color: #000000 !important;
+      font-weight: 700 !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--silver) !important;
+      color: #000000 !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background-color: #000000;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--white);
+      font-size: 1.4rem;
+      padding: 0.35rem 0.65rem;
+      cursor: pointer;
+    }
+
+    /* Page Header */
+    .page-head {
+      padding: 4.5rem 0 3.5rem;
+      background-color: #000000;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 0.85rem;
+    }
+
+    .page-head h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .page-head p {
+      color: var(--silver);
+      font-size: 1.06rem;
+      max-width: 58ch;
+    }
+
+    /* Sections */
+    main,
+    section {
+      background-color: #000000;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-bordered {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .feature-photo {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--gunmetal);
+      background-color: #000000;
+    }
+
+    .feature-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .feature-copy h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .feature-copy p {
+      color: var(--silver);
+      margin-bottom: 1.5rem;
+    }
+
+    .checks {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .checks li {
+      color: var(--white);
+      font-size: 0.96rem;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    .checks li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--steel);
+      font-weight: 700;
+    }
+
+    .section-head {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-head p {
+      color: var(--steel);
+      max-width: 54ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .card {
+      background-color: #000000;
+      border: 1px solid var(--gunmetal);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background-color: #000000;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .card-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex-grow: 1;
+    }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .card-body p {
+      color: var(--silver);
+      font-size: 0.94rem;
+    }
+
+    /* CTA Banner */
+    .cta-box {
+      background-color: #000000;
+      border: 1px solid var(--gunmetal);
+      border-radius: var(--radius);
+      padding: 3rem 2.25rem;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-box p {
+      color: var(--silver);
+      max-width: 48ch;
+      margin: 0 auto 1.75rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 1.7rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      letter-spacing: 0.03em;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: #000000;
+    }
+
+    .btn-primary:hover {
+      background: var(--silver);
+    }
+
+    .btn-secondary {
+      background: var(--charcoal);
+      color: var(--white);
+      border: 1px solid var(--gunmetal);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--silver);
+      background: #2e2f31;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #000000;
+      color: var(--steel);
+      padding: 3rem 0 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      background-color: #000000;
+    }
+
+    .footer-logo {
+      display: inline-flex;
+      background-color: #000000;
+    }
+
+    .footer-logo img {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+      background-color: #000000;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 900px) {
+      .split,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 106px;
+        left: 0;
+        width: 100%;
+        background-color: #000000;
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 5%;
+        gap: 1rem;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Steel Hills Physique Home">
+        <img src="images/Logo.png" alt="Steel Hills Physique">
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav>
+        <ul id="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="personal-training.html" class="active">Personal Training</a></li>
+          <li><a href="transformations.html">Transformations</a></li>
+          <li><a href="book-now.html" class="nav-cta">Book Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">1-to-1 Coaching &amp; Training Blocks</span>
+        <h1>Personal Training in Sheffield</h1>
+        <p>Direct coaching from Romello Morris—built around 10 years of free lifting, powerlifting, and boot camp instruction across Sheffield.</p>
+      </div>
+    </section>
+
+    <section class="section-bordered">
+      <div class="container split">
+        <div class="feature-photo">
+          <img src="images/pt-hero.jpg" alt="One-to-one personal training session at Steel Hills Physique">
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">One-to-One Coaching</span>
+          <h2>Tailored Sessions With Clear Progression</h2>
+          <p>Every session is structured around your starting point, recovery capacity, and physique goals—no generic routines or wasted gym time.</p>
+          <ul class="checks">
+            <li>Hands-on form coaching and real-time adjustments</li>
+            <li>Structured strength and hypertrophy progression</li>
+            <li>Practical training guidance outside the gym floor</li>
+          </ul>
+          <div class="actions" style="justify-content: flex-start;">
+            <a href="book-now.html" class="btn btn-primary">Book Now</a>
+            <a href="transformations.html" class="btn btn-secondary">View Transformations</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Training Formats</span>
+          <h2>How We Train</h2>
+          <p>Choose focused one-to-one coaching, strength progression, or high-output boot camp sessions.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-media">
+              <img src="images/pt-freelifting.jpg" alt="Free lifting and compound strength training">
+            </div>
+            <div class="card-body">
+              <h3>Free Lifting &amp; Physique</h3>
+              <p>Compound barbell and dumbbell movements programmed to build dense muscle, joint stability, and a balanced physique.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media">
+              <img src="images/pt-powerlifting.jpg" alt="Powerlifting barbell mechanics and strength training">
+            </div>
+            <div class="card-body">
+              <h3>Powerlifting Fundamentals</h3>
+              <p>Technical coaching on squat, bench press, and deadlift mechanics, pacing, and progressive loading blocks.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media">
+              <img src="images/pt-bootcamp.jpg" alt="Boot camp conditioning session in Sheffield">
+            </div>
+            <div class="card-body">
+              <h3>Boot Camps</h3>
+              <p>High-tempo conditioning sessions in Sheffield designed to build stamina, work ethic, and consistent weekly momentum.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <span class="eyebrow">Lock In Your Spot</span>
+          <h2>Ready to Start Training?</h2>
+          <p>Book a session or get in touch to discuss your goals and availability in Sheffield.</p>
+          <div class="actions">
+            <a href="book-now.html" class="btn btn-primary">Book Now</a>
+            <a href="about-us.html" class="btn btn-secondary">About Romello Morris</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="footer-logo" aria-label="Steel Hills Physique">
+          <img src="images/Logo.png" alt="Steel Hills Physique">
+        </a>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="personal-training.html">Personal Training</a></li>
+          <li><a href="transformations.html">Transformations</a></li>
+          <li><a href="book-now.html">Book Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Steel Hills Physique. All rights reserved.</span>
+        <span>Sheffield, South Yorkshire</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    if (toggleBtn && navMenu) {
+      toggleBtn.addEventListener('click', () => {
+        const isOpen = navMenu.classList.toggle('open');
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Now | Steel Hills Physique Sheffield</title>
+  <meta name="description" content="Steel Hills Physique Sheffield waiting list. Contact Romello Morris on 07300338664 or sklah7hills@gmail.com and explain why we should consider you.">
+  <style>
+    :root {
+      --bg-black: #000000;
+      --charcoal: #242424;
+      --gunmetal: #55585C;
+      --steel: #92969A;
+      --silver: #C7C9CB;
+      --white: #F2F2F2;
+      --border: rgba(199, 201, 203, 0.16);
+      --max: 1180px;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background-color: #000000;
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: #000000;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 106px;
+      gap: 1.5rem;
+      background-color: #000000;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      background-color: #000000;
+      padding: 0;
+    }
+
+    .brand img {
+      height: 86px;
+      width: auto;
+      max-width: 300px;
+      object-fit: contain;
+      background-color: #000000;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 1.85rem;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--silver);
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--white);
+      background: var(--charcoal);
+    }
+
+    .nav-cta {
+      background: var(--white);
+      color: #000000 !important;
+      font-weight: 700 !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--silver) !important;
+      color: #000000 !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background-color: #000000;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--white);
+      font-size: 1.4rem;
+      padding: 0.35rem 0.65rem;
+      cursor: pointer;
+    }
+
+    /* Page Header */
+    .page-head {
+      padding: 4.5rem 0 3.5rem;
+      background-color: #000000;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 0.85rem;
+    }
+
+    .page-head h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .page-head p {
+      color: var(--silver);
+      font-size: 1.06rem;
+      max-width: 60ch;
+    }
+
+    /* Sections */
+    main,
+    section {
+      background-color: #000000;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .waitlist-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .panel {
+      background-color: #000000;
+      border: 1px solid var(--gunmetal);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.15rem;
+    }
+
+    .panel h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .panel p {
+      color: var(--silver);
+      font-size: 0.98rem;
+    }
+
+    .contact-cards {
+      display: grid;
+      gap: 1rem;
+      margin-top: 0.25rem;
+    }
+
+    .contact-box {
+      border: 1px solid var(--gunmetal);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      background-color: #000000;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-link {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .contact-link:hover {
+      color: var(--silver);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #000000;
+      color: var(--steel);
+      padding: 3rem 0 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      background-color: #000000;
+    }
+
+    .footer-logo {
+      display: inline-flex;
+      background-color: #000000;
+    }
+
+    .footer-logo img {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+      background-color: #000000;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 900px) {
+      .waitlist-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 106px;
+        left: 0;
+        width: 100%;
+        background-color: #000000;
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 5%;
+        gap: 1rem;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Steel Hills Physique Home">
+        <img src="images/Logo.png" alt="Steel Hills Physique">
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav>
+        <ul id="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="personal-training.html">Personal Training</a></li>
+          <li><a href="transformations.html">Transformations</a></li>
+          <li><a href="book-now.html" class="nav-cta active">Book Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">Sheffield &bull; Waiting List Only</span>
+        <h1>Book Now</h1>
+        <p>Steel Hills Physique runs a tight, selective roster so coaching stays focused. There is a waiting list—get in touch directly and tell Romello why we should consider you.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container waitlist-grid">
+
+        <div class="panel">
+          <span class="eyebrow">Exclusive Roster</span>
+          <h2>Why There Is a Waiting List</h2>
+          <p>Romello Morris caps active spaces across free lifting, powerlifting, and boot camps so every client gets hands-on standards, honest accountability, and structured progression rather than crowded sessions.</p>
+          <p>When a spot opens up in Sheffield, priority goes to people who show drive, readiness, and commitment from day one. When you reach out, include information on why we should consider you—your goals, what you want to train, and why you will put the work in.</p>
+        </div>
+
+        <aside class="panel">
+          <span class="eyebrow">Direct Contact</span>
+          <h2>Get in Touch</h2>
+          <p>Call, message, or email Romello with your details and why you should be considered for the next opening.</p>
+
+          <div class="contact-cards">
+            <div class="contact-box">
+              <span class="contact-label">Phone</span>
+              <a href="tel:07300338664" class="contact-link">07300338664</a>
+            </div>
+            <div class="contact-box">
+              <span class="contact-label">Email</span>
+              <a href="mailto:sklah7hills@gmail.com" class="contact-link">sklah7hills@gmail.com</a>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="footer-logo" aria-label="Steel Hills Physique">
+          <img src="images/Logo.png" alt="Steel Hills Physique">
+        </a>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="personal-training.html">Personal Training</a></li>
+          <li><a href="transformations.html">Transformations</a></li>
+          <li><a href="book-now.html">Book Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Steel Hills Physique. All rights reserved.</span>
+        <span>Sheffield, South Yorkshire</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    if (toggleBtn && navMenu) {
+      toggleBtn.addEventListener('click', () => {
+        const isOpen = navMenu.classList.toggle('open');
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+  </script>
+
+</body>
+</html>
